@@ -131,3 +131,13 @@ connects:
 This repository focuses on robot description and basic simulation bringup. It
 does not currently include a navigation stack, mapping, localization, or
 perception pipeline. These can be added as future extensions to the platform.
+
+
+## to run the diff drive controller run below commands
+
+ros2 launch my_robot_bringup my_robot.launch.xml
+
+ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args \
+  -p stamped:=true \
+  -p use_sim_time:=true \
+  -r cmd_vel:=/diff_drive_controller/cmd_vel
